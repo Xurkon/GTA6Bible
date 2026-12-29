@@ -584,3 +584,21 @@ terms for treasure codes and map locations. I kept all four mappings at
 candidate_review. I ran 86 JaviMap tests successfully, including mocked
 found/missing reads and save invalidation. I have not installed the preview
 or verified JaviMap's live display.
+
+### Meteorites and Ocio listing correction
+
+I found four existing Gold Doubloons markers explicitly named for Ocio and
+one underwater-discovery marker named for the wreck. My earlier finding
+covered the absence of a separate Ocio group and missed these named entries.
+I have not proven the individual key assignments. I would review overlap
+before installing the optional Ocio group.
+
+I checked the latest trace. It reports call totals without the pickup's
+arguments, so I cannot identify the traced meteorite from it. LC has 311
+meteorite position rows without individual keys. JaviMap has 305 markers.
+At 10 metres I found 277 mutually unique position candidates and three
+ambiguous markers. These are review results, not verified identities.
+
+I added a session notice for a valid +1 meteorite category count and a local
+position-review tool. I kept individual pins manual. All 90 JaviMap tests
+passed. I made no game or installation changes.
