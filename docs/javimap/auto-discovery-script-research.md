@@ -510,3 +510,20 @@ card/scenario/collectible-property samples. Those samples do not establish
 where the interaction receives its configuration. I would inspect typed
 interaction definitions for that field and follow their references to the
 world instances. Both Victor markers remain candidate_review.
+
+### Typed interaction-definition search
+
+I extracted four local metadata bodies covering interaction definitions,
+interaction type configuration, persistence mappings and collectible-card
+scenario data. I found zero occurrences of the candidate field hash or the
+shared Victor slot in their decoded body bytes.
+
+I attempted an XML inspection of the interaction definitions. The converter
+refused a lossless round trip because it could not represent one field's
+attributes. I used its inspection override locally and treated the XML as
+incomplete. I found no matching field name in that export.
+
+This search does not exclude compressed, indirect or differently encoded
+references. I would next inspect the scenario or placement configuration
+reader that supplies the interaction object, using typed references where
+available. I have no Victor placement proof and kept both mappings under review.
