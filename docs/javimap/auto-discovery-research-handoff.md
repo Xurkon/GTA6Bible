@@ -122,3 +122,15 @@ meteorite candidates and 17 underwater-discovery candidates within 10 metres.
 I kept ambiguous assignments unresolved. I added a disabled, bounded preview
 for selected items using LC coordinates. I have not installed or live-tested
 this revision. All 99 tests passed.
+
+## Placement correction and shared card guard
+
+I removed the supplemental Ocio placement and kept the existing map groups.
+I generated a local Doubloons-only crosswalk with 89 mutual unique candidates
+and 14 unmatched markers. I kept these associations at candidate review.
+
+I added a shared-count threshold of 2 for the two Victor markers. I have not
+observed the getter return 2 in game. The threshold cannot identify the first
+pickup. I retained manual ticking if the getter never reaches 2.
+
+I pushed 2670f71 after 97 tests passed. I left the installed mod unchanged.
