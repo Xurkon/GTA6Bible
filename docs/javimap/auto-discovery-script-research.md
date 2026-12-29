@@ -437,3 +437,17 @@ and reported zero maps and zero archetypes. The query results therefore
 provide no evidence about the GTA VI placements. I would use typed RPF9
 listings and individual world files instead, after checking format support.
 I kept the raw index and logs private.
+
+## Collection browser hypothesis
+
+I surveyed native references in 745 story programs without command failures.
+The category enumeration native appeared in gamemodes, shared story logic
+and one unnamed program. Category data getters appeared in gamemodes and
+shared logic. I also found associated-item and part-found reads.
+
+I have not identified the default collection browser’s rendering path or
+confirmed that any of these reads supplies its entries. I would follow the
+category enumeration callers into their consumers and look for UI bindings.
+I would compare slot identity, associated items and any GUID metadata before
+considering a physical pickup mapping. No native was invoked and no mapping
+was promoted.
