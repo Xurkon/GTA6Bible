@@ -152,3 +152,10 @@ unique LC association. I kept the markings separate from completion state.
 
 I pushed 5ea9326 after 101 tests passed. I have not installed or live-tested
 the overlay.
+
+## Installed testing preview
+
+I installed the approved Doubloons testing preview with the game closed.
+I verified the installed hashes and preserved progress and panel settings.
+I removed the obsolete Ocio preview file after backing it up. I retained a
+local rollback copy and receipt. I have not launched the game.
