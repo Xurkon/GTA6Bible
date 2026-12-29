@@ -451,3 +451,17 @@ category enumeration callers into their consumers and look for UI bindings.
 I would compare slot identity, associated items and any GUID metadata before
 considering a physical pickup mapping. No native was invoked and no mapping
 was promoted.
+
+### Collection enumeration consumers
+
+I followed two enumeration consumers in the linked story scripts. One
+gamemodes path uses the returned items in a tracked-point context. Another
+uses enumeration in an award-related path that increments found counts.
+Shared story logic also iterates filtered results. These observations show
+that enumeration is used for multiple purposes. I have not identified the
+default menu renderer or demonstrated a Victor placement key.
+
+I would next trace the shared logic's callers and its metadata fields toward
+the menu data binding, then check whether Victor entries expose associated
+item IDs or only a shared slot. I will keep any award paths read-only and
+will not invoke them. Both markers remain candidate_review.
