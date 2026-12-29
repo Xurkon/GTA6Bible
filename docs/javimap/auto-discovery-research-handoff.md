@@ -1,0 +1,77 @@
+# My auto-discovery research handoff
+
+## Scope and evidence
+
+I want story-mode completion from the game's own persistent state, with manual
+ticks retained for anything I cannot identify reliably. My research targets
+build 1.0.2.1. I have kept candidate mappings separate from live verification.
+I have not certified any new mappings through this research.
+
+My offline baseline covered 4,999 markers in 69 groups. I recorded 1,673
+candidate mappings and 66 title-level book candidates, with zero new
+`verified_live` entries. I classified 71 of 193 research inventory rows.
+These counts describe my research, not confirmed individual completions.
+I keep the underlying source-derived catalog and private evidence out of this PR.
+
+## Provider findings
+
+| Signal | How I would use it |
+| --- | --- |
+| Individual collectible count | Read a confirmed item key; check shared keys before assigning pins. |
+| Multiple issue keys | Use a title-level OR only when the marker represents the title. |
+| Qualified statistics | Require every necessary qualifier and threshold; preserve failed reads as unknown. |
+| Content-location flags | Verify the flag's completion semantics and identifier before enabling a reader. |
+| Burnt IPL | Preserve the full 64-bit hash and establish persistence independent of streaming distance. |
+| Discovery names | Match species, model or kit semantics explicitly. Discovery alone does not complete every location. |
+| Category totals | Display counts for context. I do not use totals to backfill individual pins. |
+
+I found candidate identifiers for jumps, trials, races, venues, story tasks,
+labs and other activities. Bridge and knife-flight anchors need geometry
+review. For loot boxes, safes, SCOOP, hidden packages and events I still need
+the actual persistent identifiers and completion semantics. I leave them manual.
+I use category-total agreement as an observability check only.
+
+## Validation and implementation plan
+
+1. I review identifier provenance and marker identity before adding mappings.
+2. I test unknown reads, shared keys, malformed hashes, multiple qualifiers,
+   thresholds, 64-bit values and save-switch invalidation with offline fixtures.
+3. I keep derived state session-only and preserve manual progress and settings.
+4. I request an isolated preview with the game closed and backups made. I test
+   a known collected item, an uncollected item, a natural pickup, a negative
+   control, distance, loading and save reload before promoting a mapping.
+5. I measure native calls and frame cost before enabling further providers.
+
+## Victor and tracing
+
+I observed the shared Victor key count move from 0 to 1 to 2 across two
+physical pickups and persist after the tested reload. At 1, the count cannot
+identify which location was collected. I keep the two markers separate until
+I establish a persistent location-specific signal. My earlier VISE tracing
+attempt did not establish a working dispatch hook. I will not bypass its guard.
+
+I documented the offline OpenRAGE archive inspection in
+[my script research](auto-discovery-script-research.md). My next step is to
+resolve the relevant pickup callers and connect a specific notification to them.
+Generic UI updates alone do not establish identity.
+
+## Provenance
+
+I use locally inspected sources for research and check licenses and source
+terms before distributing any mappings. I exclude saves, raw logs, extracted
+game scripts, proprietary assets and third-party datasets. I retain existing
+license notices for material already bundled in this PR.
+
+### Research location
+
+I keep standalone research in GTA6Bible and implementation-specific guidance
+in the relevant mod repository. I removed the two standalone research
+documents from the current JaviMap PR diff. Their earlier commits remain in
+the previous research history. I keep detailed evidence offline.
+
+### Website preparation
+
+I organized the research library into searchable project and methods
+sections. I keep the detailed handoff in the ignored private archive.
+I verified a strict site build and checked local links. I have not
+published the site.

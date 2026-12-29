@@ -1,0 +1,62 @@
+site_name: GTA6Bible
+site_description: A connected field guide to GTA VI modding research
+theme:
+  name: material
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+extra_css:
+  - assets/bible.css
+nav:
+  - Home: index.md
+  - Field notes:
+      - Overview: field-notes/index.md
+      - Evidence standards: field-notes/evidence.md
+      - Read-only methods: field-notes/methods.md
+      - Validation checklist: field-notes/validation.md
+      - Source register: field-notes/sources.md
+  - JaviMap:
+      - Overview: javimap/index.md
+      - Candidate inventory: javimap/candidates.md
+      - Provider signals: javimap/signals.md
+      - Retrieval routes: javimap/retrieval.md
+      - Research handoff: javimap/auto-discovery-research-handoff.md
+      - Script investigation: javimap/auto-discovery-script-research.md
+  - Leonida Collectibles:
+      - Provider review: leonida/index.md
+      - Coverage and limitations: leonida/coverage.md
+  - Tooling:
+      - OpenRAGE and tracing: tooling/index.md
+
+hooks:
+  - scripts/site_budget.py

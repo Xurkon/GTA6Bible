@@ -1,0 +1,7 @@
+private/
+*.private.*
+.env
+*.log
+.venv/
+site/
+__pycache__/
