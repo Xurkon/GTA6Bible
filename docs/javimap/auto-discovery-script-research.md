@@ -465,3 +465,20 @@ I would next trace the shared logic's callers and its metadata fields toward
 the menu data binding, then check whether Victor entries expose associated
 item IDs or only a shared slot. I will keep any award paths read-only and
 will not invoke them. Both markers remain candidate_review.
+
+### Metadata and preview follow-up
+
+I found a collection browsing candidate that cycles categories and items,
+loads spawn models, and reads associated-item metadata. The linked calls
+resolve to pickup-item and spawn-model readers. This supports the preview
+interpretation, but I have not established that this is the default menu.
+
+I also found a consumer that tries item metadata before category metadata.
+A displayed title or model can therefore be inherited and is insufficient
+to identify a physical pickup. I found a separate collection interaction
+path that checks a found count for its item key. I have no evidence that
+Victor's two locations receive distinct keys on that path.
+
+I would next compare the menu candidate's item selection with the pickup
+interaction's key source. I will keep both Victor mappings under review
+until a controlled transition and reload distinguish them.
