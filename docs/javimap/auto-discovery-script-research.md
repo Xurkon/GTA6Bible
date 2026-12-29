@@ -527,3 +527,19 @@ This search does not exclude compressed, indirect or differently encoded
 references. I would next inspect the scenario or placement configuration
 reader that supplies the interaction object, using typed references where
 available. I have no Victor placement proof and kept both mappings under review.
+
+### Positive controls in placement data
+
+I checked 480 candidate card keys against the decoded bodies. An aligned
+little-endian scan found 13 distinct keys in the collectible-prop definition
+and two distinct keys across 1,000 scenario-region bodies. I inspected two
+prop matches in the XML and found them inside layout-slot metadata.
+
+I found no direct occurrence of the shared Victor slot in those bodies.
+The positive controls show that some candidate keys occur in these data
+families. They do not establish the meaning of every match or link a key
+to a world placement. The aligned scan can miss unaligned or indirect data.
+
+I would follow the layout-slot metadata type and its references to container
+instances, then check whether card placements use the same mechanism.
+I have not established that this applies to Victor.
