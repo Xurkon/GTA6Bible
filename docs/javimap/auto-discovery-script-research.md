@@ -543,3 +543,16 @@ to a world placement. The aligned scan can miss unaligned or indirect data.
 I would follow the layout-slot metadata type and its references to container
 instances, then check whether card placements use the same mechanism.
 I have not established that this applies to Victor.
+
+### Treasure tracing and LC behavior
+
+I checked LC's doubloon implementation. Its ordinary doubloon rows use a
+category total. When the found count rises by one, LC marks the nearest
+eligible spot within its distance limit and saves that inferred tick.
+The separate Ocio rows have individual keys and use the keyed reader.
+
+I observed zero calls in the earlier short increment trace. That result
+does not invalidate LC's count-based mechanism. I would reuse the count
+reader for category totals and investigate individual keys before claiming
+authoritative location completion. I would avoid another treasure trace
+unless the exact treasure family or completion signal remains unclear.
