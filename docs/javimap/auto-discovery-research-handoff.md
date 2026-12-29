@@ -109,3 +109,16 @@ these as proximity observations only. I found no shared individual stat
 qualifiers or conflicting assignments against the existing bundled
 collectible associations. I kept the detailed audit local and pushed the
 reproducible audit tool and tests. All 95 tests passed.
+
+## LC coordinates and item previews
+
+I recorded the reported successful Ocio completion and its approximate delay.
+I moved the supplemental Ocio entries into the existing doubloon list and
+added a 500 ms polling interval. I left the source-coordinate entries out
+of global totals.
+
+I generated a local review with 90 mutual unique gold/Ocio candidates, 266
+meteorite candidates and 17 underwater-discovery candidates within 10 metres.
+I kept ambiguous assignments unresolved. I added a disabled, bounded preview
+for selected items using LC coordinates. I have not installed or live-tested
+this revision. All 99 tests passed.
