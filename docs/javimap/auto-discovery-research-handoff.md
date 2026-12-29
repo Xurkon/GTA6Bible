@@ -170,3 +170,10 @@ unverified and staged a disabled one-item pilot locally.
 I pushed a86c234 after 103 tests passed. The installed overlay still reflects
 the earlier review. I will verify a natural pickup, an untouched sibling and
 a save reload before promoting mappings.
+
+## Key Lento pilot
+
+I installed the approved one-item pilot while the launcher prepared shaders
+and the game executable was absent. I verified the backups and unchanged
+progress and settings. I will check one pickup, its untouched sibling and
+save persistence before promoting the mapping.
