@@ -629,3 +629,14 @@ which key belongs to each one.
 I ran 91 tests successfully and pushed the feature change at 556fb28.
 The local catalog remains optional and uninstalled. I have not verified
 the JaviMap display in a live preview.
+
+### Controlled preview installation
+
+I authorized the preview installation with the game closed. I backed up
+the complete active JaviMap folder and separately preserved progress and
+panel settings. I staged the committed files in an isolated preview folder,
+then installed the reviewed Lua files and local Ocio catalog.
+
+I verified that progress and panel settings remained byte-identical.
+The local backup contains an installation receipt and the original mod.
+Live validation remains pending until I launch the game normally.
