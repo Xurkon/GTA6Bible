@@ -159,3 +159,14 @@ I installed the approved Doubloons testing preview with the game closed.
 I verified the installed hashes and preserved progress and panel settings.
 I removed the obsolete Ocio preview file after backing it up. I retained a
 local rollback copy and receipt. I have not launched the game.
+
+## Precise Doubloons matching
+
+I refined the crosswalk to require a mutual nearest match within one metre
+and a clear second-place separation. I found 99 distinct candidates within
+0.64 metres and excluded four Ocio-named markers. I kept the candidates
+unverified and staged a disabled one-item pilot locally.
+
+I pushed a86c234 after 103 tests passed. The installed overlay still reflects
+the earlier review. I will verify a natural pickup, an untouched sibling and
+a save reload before promoting mappings.
