@@ -177,3 +177,18 @@ I installed the approved one-item pilot while the launcher prepared shaders
 and the game executable was absent. I verified the backups and unchanged
 progress and settings. I will check one pickup, its untouched sibling and
 save persistence before promoting the mapping.
+
+## LeonidaMap resource review
+
+I checked the local LeonidaMap license notices. Its code is MIT, while its
+game identifier table is GPL-3.0 with additional source notices. Its map data
+has separate third-party terms. I kept the source data local.
+
+I found 99 shared Doubloons keys and all 297 LC meteorite keys in the
+LeonidaMap pool, which contains six additional keys. I observed substantial
+coordinate differences between the maps. The sources also share upstream
+data, so I still require controlled live verification. LeonidaMap provides
+only one Victor binding for the shared key.
+
+I pushed a local comparison tool and tests at `e9cc2f5`. All 106 tests passed.
+I made no installation changes.
