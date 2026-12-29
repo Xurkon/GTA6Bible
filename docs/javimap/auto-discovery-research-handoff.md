@@ -83,3 +83,16 @@ the main branch now build and deploy automatically. I keep detailed evidence
 and the full investigation handoff outside the published library.
 
 The Victor placement investigation remains under review.
+
+## Local identifier crosswalk
+
+I matched 1,673 review mappings across 41 JaviMap groups against local LC
+sources and the existing JaviMap associations. LC's keyed source includes
+meteorites, even though the older installed data file alone does not provide
+those keys. I retained the records locally because source redistribution
+terms vary. Location identifiers alone do not establish completion masks.
+
+I pushed a reproducible importer and tests to the draft feature branch.
+All 93 JaviMap tests passed. I kept live verification at zero and left
+the installed mod unchanged. I still need a controlled pickup, an unaffected
+sibling and a save reload before promoting any mapping.
