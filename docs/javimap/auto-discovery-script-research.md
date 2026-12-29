@@ -482,3 +482,17 @@ Victor's two locations receive distinct keys on that path.
 I would next compare the menu candidate's item selection with the pickup
 interaction's key source. I will keep both Victor mappings under review
 until a controlled transition and reload distinguish them.
+
+### Pickup key provenance
+
+I traced the found-count check in the interaction candidate back to a field
+assigned by its base object's initialization method. The same field supplies
+the later found-count increment in that interaction. The preview path selects
+a category item and resolves its pickup model. I have not traced the caller
+that initializes the interaction field to a world placement.
+
+The decompiler does not resolve that dynamic dispatch in this pass. I cannot
+infer a location-specific key from the model or the preview. I would next
+trace the interaction object's construction and initialization from the
+world-placement path, then compare the resulting key for both locations.
+Both Victor markers remain candidate_review.
