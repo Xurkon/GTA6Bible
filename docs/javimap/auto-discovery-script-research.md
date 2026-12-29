@@ -496,3 +496,17 @@ infer a location-specific key from the model or the preview. I would next
 trace the interaction object's construction and initialization from the
 world-placement path, then compare the resulting key for both locations.
 Both Victor markers remain candidate_review.
+
+### Interaction configuration field
+
+I followed the interaction key's base type into its configuration reader.
+The reader uses a 32-bit field hash. My case-insensitive JOAAT check matches
+that hash to the candidate spelling `collectibleId`. The configuration
+reader defaults the field to zero. This is a field-name hypothesis based on
+hash equality, and I have not confirmed its schema name independently.
+
+I found no matching named field or hash in the three previously exported
+card/scenario/collectible-property samples. Those samples do not establish
+where the interaction receives its configuration. I would inspect typed
+interaction definitions for that field and follow their references to the
+world instances. Both Victor markers remain candidate_review.
