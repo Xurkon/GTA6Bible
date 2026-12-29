@@ -602,3 +602,18 @@ ambiguous markers. These are review results, not verified identities.
 I added a session notice for a valid +1 meteorite category count and a local
 position-review tool. I kept individual pins manual. All 90 JaviMap tests
 passed. I made no game or installation changes.
+
+### Ocio overlap review
+
+I compared all 24 one-to-one assignments between the four named gold markers
+and the four LC positions. The best total distance is 75.6 metres and the
+runner-up is 76.9 metres. They disagree on two assignments. Three LC
+positions independently select the same nearest gold marker.
+
+I found an underwater wreck marker 2.4 metres from one LC position. Its
+label identifies the wreck. I have no evidence that it identifies a coin.
+The named gold markers have some different descriptive cues, but I lack
+game-side evidence linking a key to those landmarks.
+
+I would keep the optional Ocio group uninstalled and verify existing markers
+with a controlled pickup and reload. I saved the detailed comparison locally.
