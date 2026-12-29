@@ -617,3 +617,15 @@ game-side evidence linking a key to those landmarks.
 
 I would keep the optional Ocio group uninstalled and verify existing markers
 with a controlled pickup and reload. I saved the detailed comparison locally.
+
+### Ocio supplemental progress
+
+I incorporated the reported LC success as evidence for the four source
+keys. I changed the JaviMap preview to show a supplemental Ocio progress
+list without adding map pins or increasing global completion totals.
+Existing named markers remain unchanged because I have not established
+which key belongs to each one.
+
+I ran 91 tests successfully and pushed the feature change at 556fb28.
+The local catalog remains optional and uninstalled. I have not verified
+the JaviMap display in a live preview.
