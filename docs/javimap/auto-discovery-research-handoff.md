@@ -75,3 +75,11 @@ I organized the research library into searchable project and methods
 sections. I keep the detailed handoff in the ignored private archive.
 I verified a strict site build and checked local links. I have not
 published the site.
+
+## Current publishing status
+
+I published the sanitized research library through GitHub Pages. Updates to
+the main branch now build and deploy automatically. I keep detailed evidence
+and the full investigation handoff outside the published library.
+
+The Victor placement investigation remains under review.
