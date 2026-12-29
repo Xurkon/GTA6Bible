@@ -96,3 +96,16 @@ I pushed a reproducible importer and tests to the draft feature branch.
 All 93 JaviMap tests passed. I kept live verification at zero and left
 the installed mod unchanged. I still need a controlled pickup, an unaffected
 sibling and a save reload before promoting any mapping.
+
+## Overlap audit
+
+I checked 1,673 review mappings across their map groups. I found no duplicate
+marker IDs or group mismatches. One collectible key is shared by four watch
+markers, and one supplemental Ocio key also appears in a gold-doubloon
+candidate. I have kept both cases unresolved.
+
+I found 26 cross-group marker pairs within 5 metres in two dimensions. I treat
+these as proximity observations only. I found no shared individual stat
+qualifiers or conflicting assignments against the existing bundled
+collectible associations. I kept the detailed audit local and pushed the
+reproducible audit tool and tests. All 95 tests passed.
