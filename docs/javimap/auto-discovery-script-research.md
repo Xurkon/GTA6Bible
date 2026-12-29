@@ -571,3 +571,16 @@ of a Gold Doubloons marker. I left those keys unlinked.
 
 I ran 83 JaviMap tests successfully. I have not verified the new display
 or native results in a live preview. I made no installation or game changes.
+
+### Ocio Wreck preview integration
+
+I added an optional Ocio Wreck group and keyed reader to the JaviMap
+feature branch. I generated a local preview catalog from my LC source and
+confirmed that the installed and fork definitions agree. I found no key
+conflicts with the bundled JaviMap catalog.
+
+I kept the generated data local because the source credits include separate
+terms for treasure codes and map locations. I kept all four mappings at
+candidate_review. I ran 86 JaviMap tests successfully, including mocked
+found/missing reads and save invalidation. I have not installed the preview
+or verified JaviMap's live display.
