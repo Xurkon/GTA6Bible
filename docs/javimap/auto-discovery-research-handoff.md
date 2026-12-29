@@ -143,3 +143,12 @@ unmatched. I added a note to both Victor descriptions explaining the missing
 individual location identifiers and the shared count-of-two rule.
 
 I pushed 89aebae after 99 tests passed. I have not installed the revision.
+
+## Doubloons testing overlay
+
+I added an optional amber highlight and an LC unmatched filter to the existing
+Doubloons list. I generated the local coverage file for 14 markers without a
+unique LC association. I kept the markings separate from completion state.
+
+I pushed 5ea9326 after 101 tests passed. I have not installed or live-tested
+the overlay.
