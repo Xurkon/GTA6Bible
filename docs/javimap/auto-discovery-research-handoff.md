@@ -134,3 +134,12 @@ observed the getter return 2 in game. The threshold cannot identify the first
 pickup. I retained manual ticking if the getter never reaches 2.
 
 I pushed 2670f71 after 97 tests passed. I left the installed mod unchanged.
+
+## Named Doubloons and Victor descriptions
+
+I added JaviMap names, descriptions and areas to the local Doubloons review.
+I retained the 89 unique coordinate candidates for review and left 14 markers
+unmatched. I added a note to both Victor descriptions explaining the missing
+individual location identifiers and the shared count-of-two rule.
+
+I pushed 89aebae after 99 tests passed. I have not installed the revision.
