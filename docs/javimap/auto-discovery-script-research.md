@@ -556,3 +556,18 @@ does not invalidate LC's count-based mechanism. I would reuse the count
 reader for category totals and investigate individual keys before claiming
 authoritative location completion. I would avoid another treasure trace
 unless the exact treasure family or completion signal remains unclear.
+
+### JaviMap category totals integration
+
+I added separate game-category totals for Gold Doubloons, Cocaine Flamingos,
+Basketball and Meteorites on the draft feature branch. I kept map ticks and
+manual progress unchanged. The game category count is displayed separately
+in the category detail panel after the initial scan.
+
+I verified the map contains 103 Gold Doubloons markers. LC's ordinary
+doubloon definition uses an aggregate count. Its four Ocio keys have no
+separate matching map group, and only one Ocio position is within 10 metres
+of a Gold Doubloons marker. I left those keys unlinked.
+
+I ran 83 JaviMap tests successfully. I have not verified the new display
+or native results in a live preview. I made no installation or game changes.
