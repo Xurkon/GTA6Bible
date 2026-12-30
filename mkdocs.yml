@@ -57,6 +57,10 @@ nav:
       - Coverage and limitations: leonida/coverage.md
   - Tooling:
       - OpenRAGE and tracing: tooling/index.md
+  - ViceHook API:
+      - Overview: vicehook-api/index.md
+      - Lua functions: vicehook-api/lua.md
+      - C++ exports: vicehook-api/cpp.md
 
 hooks:
   - scripts/site_budget.py

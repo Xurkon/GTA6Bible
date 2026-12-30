@@ -18,3 +18,4 @@ I treat literal hash searches as incomplete because scripts can compute values o
 
 - [Read-only methods](../field-notes/methods.md)
 - [JaviMap script investigation](../javimap/auto-discovery-script-research.md)
+- [ViceHook API reference](../vicehook-api/index.md)

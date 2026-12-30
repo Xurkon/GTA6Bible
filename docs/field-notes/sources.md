@@ -9,6 +9,7 @@ I record the origin and limits of each research source before reusing it.
 | OpenRAGE | Archive and script inspection | I record the tool version and decoder limitations. |
 | Leonida Collectibles | Provider behavior and candidate leads | I review its license and separate source terms before reuse. |
 | JaviMap | Marker semantics and implementation | I verify upstream terms before redistributing data or code. |
+| ViceHook API | C++ exports and Lua `vh` functions with first-release versions | A catalog entry does not prove the ABI or runtime semantics; I check the installed build. |
 | Passive local traces | Controlled observations | I keep raw logs and save evidence private. |
 
 ## Review status

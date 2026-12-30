@@ -30,6 +30,7 @@ I track how GTA VI records progress, from a single card pickup to a completed st
 | Victor card placements | Unresolved | [Script investigation](javimap/auto-discovery-script-research.md) |
 | Automatic progress | Candidate review | [JaviMap overview](javimap/index.md) |
 | Provider semantics | Source reviewed | [Leonida review](leonida/index.md) |
+| ViceHook API catalog | Cataloged | [API overview](vicehook-api/index.md) |
 
 ## How I use this library
 
