@@ -45,6 +45,7 @@ nav:
       - Read-only methods: field-notes/methods.md
       - Validation checklist: field-notes/validation.md
       - Source register: field-notes/sources.md
+      - Identifier browser: field-notes/identifier-browser.md
   - JaviMap:
       - Overview: javimap/index.md
       - Ocio wreck: javimap/ocio.md

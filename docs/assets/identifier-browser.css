@@ -1,0 +1,17 @@
+.identifier-browser {border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:1rem;margin:1.2rem 0}
+.identifier-browser [hidden] {display:none!important}
+.identifier-browser button,.identifier-browser select,.identifier-browser input {font:inherit;color:var(--md-default-fg-color);background:var(--md-default-bg-color);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;max-width:100%}
+.identifier-browser button {cursor:pointer;color:var(--ink)}
+#ib-controls {display:flex;flex-wrap:wrap;gap:.7rem}
+#ib-controls label {display:grid;gap:.2rem;flex:1 1 9rem;min-width:0;font-size:.78rem;color:var(--muted)}
+.ib-frame {height:clamp(280px,65vh,760px);overflow:auto;border:1px solid var(--line);border-radius:10px;scrollbar-gutter:stable}
+.ib-frame table {border-collapse:separate;border-spacing:0;width:100%;font-size:.74rem;line-height:1.5;text-align:left}
+.ib-frame th {position:sticky;top:0;background:var(--md-code-bg-color);color:var(--ink);z-index:1}
+.ib-frame td,.ib-frame th {padding:.65rem;border-bottom:1px solid var(--line);vertical-align:top}
+.ib-frame td {white-space:pre-wrap;overflow-wrap:anywhere}
+.ib-frame td:nth-child(4) {min-width:12rem}
+.ib-frame tr:nth-child(even) {background:color-mix(in srgb,var(--ink) 4%,transparent)}
+
+.identifier-browser .ib-copy {font:600 .72rem/1.35 Consolas,monospace;padding:.16rem .4rem;margin:.12rem .12rem;border-radius:5px;color:var(--ink);white-space:nowrap}
+.identifier-browser .ib-copy:hover,.identifier-browser .ib-copy:focus-visible {border-color:var(--ink);background:var(--md-code-bg-color)}
+.identifier-browser .ib-copy::after {content:" ⧉";font-family:system-ui,sans-serif}
