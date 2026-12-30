@@ -27,6 +27,8 @@ I track how GTA VI records progress, from a single card pickup to a completed st
 
 | Topic | Status | Read |
 | --- | --- | --- |
+| Ocio wreck | Four keyed positions | [Pickup crosswalk](javimap/ocio.md) |
+| Story archives | 98.3% named | [Catalog findings](tooling/archive-catalog.md) |
 | Victor card placements | Unresolved | [Script investigation](javimap/auto-discovery-script-research.md) |
 | Automatic progress | Candidate review | [JaviMap overview](javimap/index.md) |
 | Provider semantics | Source reviewed | [Leonida review](leonida/index.md) |

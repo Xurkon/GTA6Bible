@@ -47,6 +47,7 @@ nav:
       - Source register: field-notes/sources.md
   - JaviMap:
       - Overview: javimap/index.md
+      - Ocio wreck: javimap/ocio.md
       - Candidate inventory: javimap/candidates.md
       - Provider signals: javimap/signals.md
       - Retrieval routes: javimap/retrieval.md
@@ -56,6 +57,7 @@ nav:
       - Provider review: leonida/index.md
       - Coverage and limitations: leonida/coverage.md
   - Tooling:
+      - Archive catalog: tooling/archive-catalog.md
       - OpenRAGE and tracing: tooling/index.md
   - ViceHook API:
       - Overview: vicehook-api/index.md
