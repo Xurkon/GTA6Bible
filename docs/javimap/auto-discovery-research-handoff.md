@@ -237,3 +237,11 @@ I ran 122 JaviMap tests successfully and installed only the bundled catalog, pre
 I am developing Discovery Watch as a separate read-only verification tool for the identifier work. It covers keyed collectibles, card groups, style magazines, weapon variants and weapon discovery names, and keeps the fast nearby-wreck polling used during my underwater collection tests. It records natural transitions with the identifier, site and character position.
 
 The current tool covers 32-bit collectible keys, 123 weapon-variant stat tuples and 72 weapon discovery names using the tested VISE buffer layout. State flags, burnt IPLs and multi-stat objectives remain disabled until I have a corroborated getter ABI and controlled negative controls. Five watcher tests pass. Live card verification and save-reload validation remain open.
+
+## Kenton's Treasure count correction
+
+I corrected the checklist after reconciling the wreck totals. Kenton's Treasure contains 41 entries across Noche (7), Laxa (5), Santa Sierra (6), Cinco Torres (6), Lujuriosa (6), Bobcat (6) and Belpoint (5). I recorded identifier transitions for all 41. The remaining verification item is the JM completion and save-reload check for the newly linked Bobcat and Belpoint entries. Ocio's four doubloons remain a separate Gold Doubloons set.
+
+## Underwater Discoveries status
+
+I have links for all 33 Underwater Discoveries entries. The checklist says Partial because the 33 links are not the same as 33 controlled live confirmations. Noche's site and treasures are confirmed, while the remaining individual discovery transitions and persistence checks are still open. Bobcat and Belpoint are open seabeds without an exploration objective, so their treasure groups do not create a missing exploration flag in this category.
