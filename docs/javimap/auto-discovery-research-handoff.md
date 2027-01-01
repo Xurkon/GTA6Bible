@@ -245,3 +245,7 @@ I corrected the checklist after reconciling the wreck totals. Kenton's Treasure 
 ## Underwater Discoveries status
 
 I have links for all 33 Underwater Discoveries entries. The checklist says Partial because the 33 links are not the same as 33 controlled live confirmations. Noche's site and treasures are confirmed, while the remaining individual discovery transitions and persistence checks are still open. Bobcat and Belpoint are open seabeds without an exploration objective, so their treasure groups do not create a missing exploration flag in this category.
+
+### Discovery Watch position history
+
+I added an eight-second position history sampled every 0.1 seconds for all watched providers. On a transition I log the samples since the last valid read, bounded to that window, alongside the existing detection position. Loading and invalid player state clear the history. These are character positions and cannot establish the exact pickup frame on their own. I copied the updated script to the installed location. A running VISE session may need a reload or restart to use it. Seven mocked tests pass, including movement and loading checks.

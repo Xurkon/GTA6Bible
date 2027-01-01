@@ -942,6 +942,14 @@ end
 local cursor=0
 local extra_cursor, extra_prev = 1, {}
 local fast, fast_prev = {}, {}
+-- Keep recent character positions for every provider. These are observations,
+-- not object coordinates or proof of the exact pickup frame.
+local history, history_time, sample_elapsed, last_reads = {}, 0, 0, {}
+local HISTORY_SECONDS, SAMPLE_SECONDS = 8, 0.1
+local function clear_history()
+  history, sample_elapsed, last_reads = {}, 0, {}
+end
+
 local wreck_sites = {
   ["Belpoint Strait"]="belpoint_strait",
   ["Nuestra Señora del Ocio"]="nuestra_senora_del_ocio",
@@ -959,11 +967,60 @@ local function call(name,sig,...)
   if ok then return a,b,c end
   return nil
 end
+local function capture_history(dt)
+  history_time = history_time + math.max(0, dt or 0)
+  sample_elapsed = sample_elapsed + math.max(0, dt or 0)
+  if sample_elapsed < SAMPLE_SECONDS then return end
+  sample_elapsed = 0
+  if call("DLC::GET_IS_LOADING_SCREEN_ACTIVE","->b")~=false
+    or call("STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS","->b")~=false
+    or call("PLAYER::IS_PLAYER_PLAYING","i32->b",0)~=true then
+    clear_history(); return
+  end
+  local ped=call("PLAYER::PLAYER_PED_ID","->h")
+  if not ped or not vise.native.handle_valid(ped) then clear_history(); return end
+  local x,y,z=call("ENTITY::GET_ENTITY_COORDS","h,b->v3",ped,true)
+  if type(x)~="number" or type(y)~="number" or type(z)~="number" then
+    clear_history(); return
+  end
+  local next_history={}
+  for _,p in ipairs(history) do
+    if history_time-p.t<=HISTORY_SECONDS then next_history[#next_history+1]=p end
+  end
+  next_history[#next_history+1]={t=history_time,x=x,y=y,z=z}
+  history=next_history
+end
+local function observe_read(site,key,valid)
+  local id=site..":"..tostring(key)
+  local previous=last_reads[id]
+  last_reads[id]=valid and history_time or nil
+  return previous
+end
+local function log_history(site,key,since)
+  local samples={}
+  local boundary=1
+  if since then
+    for i,p in ipairs(history) do
+      if p.t<=since then boundary=i end
+    end
+  end
+  for i,p in ipairs(history) do
+    local age=history_time-p.t
+    if i>=boundary then
+      samples[#samples+1]=string.format("%.2fs:%.3f,%.3f,%.3f",age,p.x,p.y,p.z)
+    end
+  end
+  if #samples>0 then
+    log(string.format("position history site=%s key=0x%08X age:xyz [%s]",
+      site,key,table.concat(samples,"; ")))
+  end
+end
 local function reset()
   if prev then log("paused; next valid scan establishes a new baseline") end
   prev,nearby=nil,{}
   fast,fast_prev={},{}
   cursor=0
+  clear_history()
   extra_cursor,extra_prev=1,{}
 end
 
@@ -1003,11 +1060,13 @@ local function poll_extra(x,y,z)
     local r=extra_records[i]
     local n=read_extra(r)
     local old=extra_prev[i]
+    local since=observe_read(r.site,r.key,n~=nil)
     extra_prev[i]=n
     if old~=nil and n~=nil and old~=n then
       log(string.format("change epoch=%d site=%s key=0x%08X %d->%d position=%.3f,%.3f,%.3f",
         epoch,r.site,r.key,old,n,x,y,z))
       log("source spot="..r.spot)
+      log_history(r.site,r.key,since)
     end
     extra_cursor=i%#extra_records+1
   end
@@ -1023,6 +1082,7 @@ local function poll_wrecks()
   for _,i in ipairs(fast) do
     local r=records[i]
     local n=call("COLLECTABLE::_COLLECTABLE_GET_NUM_FOUND","u32->i32",r.key)
+    local since=observe_read(r.site,r.key,type(n)=="number" and n>=0 and n%1==0)
     if type(n)=="number" and n>=0 and n%1==0 then
       local old=fast_prev[i]
       fast_prev[i]=n
@@ -1041,6 +1101,7 @@ local function poll_wrecks()
             epoch,r.site,r.key,old,n))
         end
         if r.spot then log("source spot="..r.spot) end
+        log_history(r.site,r.key,since)
       end
     else
       fast_prev[i]=nil
@@ -1049,6 +1110,7 @@ local function poll_wrecks()
 end
 log("watcher loaded; waiting for story mode")
 vise.on_tick(function(dt)
+  capture_history(dt)
   poll_wrecks()
   elapsed=elapsed+(dt or 0)
   if elapsed<0.5 then return end
@@ -1090,10 +1152,12 @@ vise.on_tick(function(dt)
     local n=call("COLLECTABLE::_COLLECTABLE_GET_NUM_FOUND","u32->i32",r.key)
     if type(n)~="number" or n<0 or n%1~=0 then n=-1 else valid=valid+1 end
     values[i]=n
+    local since=observe_read(r.site,r.key,n>=0)
     if prev and prev[i] and prev[i]>=0 and n>=0 and prev[i]~=n then
       log(string.format("change epoch=%d site=%s key=0x%08X %d->%d position=%.1f,%.1f,%.1f",
         epoch,r.site,r.key,prev[i],n,x,y,z))
       if r.spot then log("source spot="..r.spot) end
+      log_history(r.site,r.key,since)
     elseif prev and prev[i]==-1 and n>=0 then
       log(string.format("read recovered key=0x%08X; baseline=%d",r.key,n))
     elseif prev and prev[i] and prev[i]>=0 and n==-1 then

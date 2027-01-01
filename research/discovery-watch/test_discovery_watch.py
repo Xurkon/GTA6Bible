@@ -109,3 +109,34 @@ class DiscoveryWatchTests(unittest.TestCase):
           end
           assert(found==1)
         ''')
+
+    def test_history_retains_positions_before_delayed_change(self):
+        self.lua.execute("""
+          tick(0.5)
+          x,y,z=-2620,-7150,-45
+          for i=1,4 do tick(0.1) end
+          counts[0x020141eb]=1
+          tick(0.1)
+          local found=false
+          for _,s in ipairs(logs) do
+            if s:find("position history",1,true) and s:find("020141EB",1,true)
+              and s:find("-2633.100,-7159.400,-46.000",1,true)
+              and s:find("-2620.000,-7150.000,-45.000",1,true) then found=true end
+          end
+          assert(found)
+        """)
+
+    def test_history_does_not_cross_loading_screen(self):
+        self.lua.execute("""
+          for i=1,6 do tick(0.1) end
+          loading=true; tick(0.5)
+          loading=false; x,y,z=-2630,-7150,-45
+          tick(0.5); tick(0.016); counts[0xad2576d1]=1; tick(0.1)
+          local found=false
+          for _,s in ipairs(logs) do
+            if s:find("position history",1,true) and s:find("AD2576D1",1,true) then
+              found=true; assert(not s:find("-2633.100,-7159.400,-46.000",1,true))
+            end
+          end
+          assert(found)
+        """)
