@@ -192,3 +192,42 @@ only one Victor binding for the shared key.
 
 I pushed a local comparison tool and tests at `e9cc2f5`. All 106 tests passed.
 I made no installation changes.
+
+## Three wrecks linked
+
+I recorded each pickup in order with Dive Watch and matched the reported names to distinct 0→1 transitions. I linked and installed all 18 entries. The coordinates are my character positions at the transition and may differ from object centers. I have yet to verify the installed links after reload.
+
+### Santa Sierra
+
+| Item | Identifier | X | Y | Z |
+|---|---|---:|---:|---:|
+| Santa Sierra Bell | `0x2B02365A` | -1881.109 | -7013.377 | -15.064 |
+| Dividing Compass | `0x68E510EF` | -1882.388 | -7021.268 | -14.649 |
+| Ornate Pocket Watch | `0x521B7E54` | -1870.659 | -6998.555 | -14.843 |
+| Worn Doubloon | `0x0F8AC5DD` | -1867.208 | -6984.474 | -14.84 |
+| Silver Hip Flask | `0xC138C2C1` | -1866.293 | -7027.2 | -16.782 |
+| Brass Spyglass | `0x2708959B` | -1875.962 | -7034.73 | -15.55 |
+
+### Cinco Torres
+
+| Item | Identifier | X | Y | Z |
+|---|---|---:|---:|---:|
+| Ceremonial Plate | `0x6C8870A3` | -2575.534 | -6797.115 | -4.618 |
+| Golden Glove | `0x4254A188` | -2563.53 | -6805.219 | -5.527 |
+| Ancient Ceremonial Mask | `0x82C98B2B` | -2574.545 | -6820.788 | -7.06 |
+| Rusty Doubloon | `0x28B6D5CB` | -2577.172 | -6811.221 | -6.337 |
+| Sacred Necklace | `0xEED658E3` | -2564.449 | -6815.87 | -6.391 |
+| Jade-Eye Cup | `0x52CA3266` | -2586.706 | -6806.949 | -5.495 |
+
+### Lujuriosa
+
+| Item | Identifier | X | Y | Z |
+|---|---|---:|---:|---:|
+| Jade-Lobe Tankard | `0x653A219B` | -2795.779 | -6904.748 | -9.338 |
+| Shiny Doubloon | `0x2E399177` | -2816.429 | -6895.848 | -8.334 |
+| Ceremonial Knife | `0x6DAB17F2` | -2795.686 | -6888.001 | -8.238 |
+| Golden Statuette | `0xCB19EC97` | -2783.105 | -6896.726 | -9.154 |
+| Golden Llama | `0x691FE532` | -2771.704 | -6905.157 | -9.386 |
+| Ceremonial Bowl | `0x97B48F8B` | -2763.538 | -6920.351 | -10.472 |
+
+I ran 122 JaviMap tests successfully and installed only the bundled catalog, preserving progress and settings. Next I will check automatic ticks and save/reload persistence in game.
