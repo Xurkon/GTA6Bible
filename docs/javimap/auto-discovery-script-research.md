@@ -640,3 +640,7 @@ then installed the reviewed Lua files and local Ocio catalog.
 I verified that progress and panel settings remained byte-identical.
 The local backup contains an installation receipt and the original mod.
 Live validation remains pending until I launch the game normally.
+
+### Discovery Watch
+
+I am developing Discovery Watch as a separate verification tool. It records identifier, site, transition and character position for natural gameplay events. The source, generator and tests are on the `research/discovery-watch` branch and are intentionally excluded from the JaviMap PR code changes. Five watcher tests pass. Card transitions and save-reload persistence remain the next live checks.

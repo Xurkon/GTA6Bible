@@ -19,6 +19,10 @@ I use a title-level OR only when the marker represents the entire title. I keep 
 
 I keep derived results session-only. I invalidate them on save changes and retain unknown when reads fail. Manual ticks remain independent.
 
+## Discovery Watch coverage
+
+I use Discovery Watch to collect natural identifier transitions and positions while validating these signals. It currently reads keyed collectible identifiers, card and style-magazine keys, weapon-variant stat tuples and weapon discovery names. State flags, burnt IPLs and multi-stat objectives remain disabled until I have a corroborated read-only ABI and controlled negative controls.
+
 ## Related research
 
 - [Candidate inventory](candidates.md)
