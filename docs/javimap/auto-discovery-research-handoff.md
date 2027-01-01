@@ -231,3 +231,9 @@ I recorded each pickup in order with Dive Watch and matched the reported names t
 | Ceremonial Bowl | `0x97B48F8B` | -2763.538 | -6920.351 | -10.472 |
 
 I ran 122 JaviMap tests successfully and installed only the bundled catalog, preserving progress and settings. Next I will check automatic ticks and save/reload persistence in game.
+
+## Discovery Watch
+
+I am developing Discovery Watch as a separate read-only verification tool for the identifier work. It covers keyed collectibles, card groups, style magazines, weapon variants and weapon discovery names, and keeps the fast nearby-wreck polling used during my underwater collection tests. It records natural transitions with the identifier, site and character position.
+
+The current tool covers 32-bit collectible keys, 123 weapon-variant stat tuples and 72 weapon discovery names using the tested VISE buffer layout. State flags, burnt IPLs and multi-stat objectives remain disabled until I have a corroborated getter ABI and controlled negative controls. Five watcher tests pass. Live card verification and save-reload validation remain open.
