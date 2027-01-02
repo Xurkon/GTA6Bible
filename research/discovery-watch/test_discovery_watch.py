@@ -140,3 +140,22 @@ class DiscoveryWatchTests(unittest.TestCase):
           end
           assert(found)
         """)
+
+    def test_long_position_history_is_split_into_complete_log_lines(self):
+        self.lua.execute("""
+          for i=1,40 do tick(0.1) end
+          counts[0x33e01129]=1
+          for i=1,35 do x=x+0.1; tick(0.1) end
+          local lines, samples, latest = 0, 0, false
+          for _,s in ipairs(logs) do
+            if s:find("position history",1,true) and s:find("33E01129",1,true) then
+              assert(#s<=220 and s:sub(-1)=="]")
+              lines=lines+1
+              for age in s:gmatch("([%d.]+)s:") do
+                samples=samples+1
+                if tonumber(age)<=0.2 then latest=true end
+              end
+            end
+          end
+          assert(lines>1 and samples>10 and latest)
+        """)

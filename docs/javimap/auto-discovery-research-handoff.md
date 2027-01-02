@@ -249,3 +249,7 @@ I have links for all 33 Underwater Discoveries entries. The checklist says Parti
 ### Discovery Watch position history
 
 I added an eight-second position history sampled every 0.1 seconds for all watched providers. On a transition I log the samples since the last valid read, bounded to that window, alongside the existing detection position. Loading and invalid player state clear the history. These are character positions and cannot establish the exact pickup frame on their own. I copied the updated script to the installed location. A running VISE session may need a reload or restart to use it. Seven mocked tests pass, including movement and loading checks.
+
+### Position history log truncation fix
+
+I found VISE truncates long history messages. I split history into complete samples on lines of at most 200 characters, grouped by identifier. I copied the fix to the installed script. Eight mock tests pass. I still need a live reload and a moving pickup test to verify the full history in VISE. A detection position alone can lag the pickup.

@@ -997,7 +997,8 @@ local function observe_read(site,key,valid)
   return previous
 end
 local function log_history(site,key,since)
-  local samples={}
+  local prefix=string.format("position history site=%s key=0x%08X age:xyz [",site,key)
+  local line=prefix
   local boundary=1
   if since then
     for i,p in ipairs(history) do
@@ -1007,13 +1008,17 @@ local function log_history(site,key,since)
   for i,p in ipairs(history) do
     local age=history_time-p.t
     if i>=boundary then
-      samples[#samples+1]=string.format("%.2fs:%.3f,%.3f,%.3f",age,p.x,p.y,p.z)
+      local sample=string.format("%.2fs:%.3f,%.3f,%.3f",age,p.x,p.y,p.z)
+      local separator=line==prefix and "" or "; "
+      -- VISE truncates long log messages. Emit complete samples in short lines.
+      if line~=prefix and #line+#separator+#sample+1>200 then
+        log(line.."]")
+        line,separator=prefix,""
+      end
+      line=line..separator..sample
     end
   end
-  if #samples>0 then
-    log(string.format("position history site=%s key=0x%08X age:xyz [%s]",
-      site,key,table.concat(samples,"; ")))
-  end
+  if line~=prefix then log(line.."]") end
 end
 local function reset()
   if prev then log("paused; next valid scan establishes a new baseline") end
